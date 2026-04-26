@@ -20,7 +20,7 @@
      </div>
 </nav>
 <!-- Side Navigation -->
-<aside
+<aside *ngIf="!sidebarHidden"
      class="h-screen w-64 fixed left-0 top-0 pt-20 border-r border-transparent flex flex-col gap-2 p-4 bg-slate-50 dark:bg-slate-950">
 
      <nav class="flex flex-col gap-1">
@@ -52,7 +52,7 @@
      </div>
 </aside>
 <!-- Main Content Canvas -->
-<main class="ml-64 pt-24 px-12 pb-12 flex-grow">
+<main [class.ml-64]="!sidebarHidden" class="pt-24 px-12 pb-12 flex-grow">
      <header class="mb-10">
           <div class="flex items-center gap-2 mb-2">
                <span
@@ -176,7 +176,7 @@
 
 <!-- Footer -->
 <footer class="w-full py-8 mt-auto border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
-     <div class="flex flex-col md:flex-row justify-between items-center px-12 ml-64">
+     <div class="flex flex-col md:flex-row justify-between items-center px-12" [class.ml-64]="!sidebarHidden">
           <div class="text-center md:text-left flex flex-col items-center md:items-start gap-2">
                <img src="assets/logo.png" alt="A1R Cargo Rangers Logo" class="h-12 w-auto object-contain">
                <p class="text-[10px] text-slate-400">Made with ❤️ by A1R Cargo Rangers. The source code is available in

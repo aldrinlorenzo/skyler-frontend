@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, HostListener } from '@angular/core';
 import { ApiService, AwbDashboardData, CheckResult, SubCheck, Piece, DangerousGood, Shipment, WaybillInfo } from '../../services/api.service';
 
 @Component({
@@ -10,6 +10,14 @@ export class DgrComplianceComponent implements OnInit {
 
   // ── Sidebar ────────────────────────────────────────────────────────────────
   sidebarCollapsed = false;
+  sidebarHidden = false;
+
+  private readonly MOBILE_BREAKPOINT = 768;
+
+  @HostListener('window:resize')
+  onResize() {
+    this.sidebarHidden = window.innerWidth <= this.MOBILE_BREAKPOINT;
+  }
 
   toggleSidebar() { this.sidebarCollapsed = !this.sidebarCollapsed; }
 
@@ -84,6 +92,7 @@ export class DgrComplianceComponent implements OnInit {
   constructor(private apiService: ApiService) { }
 
   ngOnInit(): void {
+    this.sidebarHidden = window.innerWidth <= this.MOBILE_BREAKPOINT;
   }
 
   loadAwbData(): void {
